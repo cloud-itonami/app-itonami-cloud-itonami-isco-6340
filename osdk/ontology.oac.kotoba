@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6340
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.subsistenceharvestlogistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6340")
+  (:iri-base "https://itonami.cloud/ns/subsistence-harvest-logistics#")
+
+  (class :subsistence-harvest-logistics/HarvestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/harvestDate :subsistence-harvest-logistics/resourceType :subsistence-harvest-logistics/quantityGrams :subsistence-harvest-logistics/householdMemberId :subsistence-harvest-logistics/governorApproved])
+    (:invariant "No harvest record may be created or modified without a corresponding GovernorDecision of type 'approve' linked to it; the governor actor str")
+    (:meaning "governor-gate"))
+
+  (class :subsistence-harvest-logistics/EquipmentAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/assetName :subsistence-harvest-logistics/assetCategory :subsistence-harvest-logistics/lastMaintenanceDate :subsistence-harvest-logistics/operationalStatus :subsistence-harvest-logistics/purchaseCostYen])
+    (:invariant "EquipmentAsset.assetCategory must never resolve to a weapon-class value; the ontology structurally excludes weapon-firing, trap-setting, or")
+    (:meaning "safety-boundary"))
+
+  (class :subsistence-harvest-logistics/ProcurementPaperwork
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/documentType :subsistence-harvest-logistics/submissionDate :subsistence-harvest-logistics/vendorName :subsistence-harvest-logistics/totalAmountYen :subsistence-harvest-logistics/reviewStatus])
+    (:invariant "Every HouseholdUnit must maintain at least one active EquipmentAsset and one HarvestRecord within the current calendar year to remain in act")
+    (:meaning "stewardship-role"))
+
+  (class :subsistence-harvest-logistics/HouseholdUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/householdName :subsistence-harvest-logistics/regionCode :subsistence-harvest-logistics/memberCount :subsistence-harvest-logistics/registrationDate :subsistence-harvest-logistics/activeStatus])
+    (:invariant "Every GovernorDecision must carry a non-null auditHash; any mutation to a linked HarvestRecord, EquipmentAsset, or ProcurementPaperwork afte")
+    (:meaning "audit-trail"))
+
+  (class :subsistence-harvest-logistics/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/scheduledDate :subsistence-harvest-logistics/maintenanceType :subsistence-harvest-logistics/estimatedDurationMinutes :subsistence-harvest-logistics/completedFlag :subsistence-harvest-logistics/notes])
+    (:invariant "A ProcurementPaperwork cannot transition to 'approved' reviewStatus unless it is linked to at least one EquipmentAsset and its totalAmountYe")
+    (:meaning "review-gate"))
+
+  (class :subsistence-harvest-logistics/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:subsistence-harvest-logistics/DomainGovernedArtifact])
+    (:primary-key :subsistence-harvest-logistics/entityId)
+    (:required [:subsistence-harvest-logistics/entityId :subsistence-harvest-logistics/decisionTimestamp :subsistence-harvest-logistics/decisionType :subsistence-harvest-logistics/targetObjectType :subsistence-harvest-logistics/rationale :subsistence-harvest-logistics/auditHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit-ledger record of a governor-gated decision made by the subsistence-harvest-governor actor regarding harvest, procurement, or equipment actions."))
+
+  (relation :subsistence-harvest-logistics/householdHarvestRecords
+    (:from :subsistence-harvest-logistics/HouseholdUnit)
+    (:to :subsistence-harvest-logistics/HarvestRecord)
+    (:foreign-key :subsistence-harvest-logistics/entityId))
+
+  (relation :subsistence-harvest-logistics/equipmentMaintenanceSchedules
+    (:from :subsistence-harvest-logistics/EquipmentAsset)
+    (:to :subsistence-harvest-logistics/MaintenanceSchedule)
+    (:foreign-key :subsistence-harvest-logistics/entityId))
+
+  (relation :subsistence-harvest-logistics/procurementForEquipment
+    (:from :subsistence-harvest-logistics/ProcurementPaperwork)
+    (:to :subsistence-harvest-logistics/EquipmentAsset)
+    (:foreign-key :subsistence-harvest-logistics/entityId))
+
+  (relation :subsistence-harvest-logistics/governorDecisionsOnHarvest
+    (:from :subsistence-harvest-logistics/GovernorDecision)
+    (:to :subsistence-harvest-logistics/HarvestRecord)
+    (:foreign-key :subsistence-harvest-logistics/entityId))
+
+  (relation :subsistence-harvest-logistics/householdProcurementPaperwork
+    (:from :subsistence-harvest-logistics/HouseholdUnit)
+    (:to :subsistence-harvest-logistics/ProcurementPaperwork)
+    (:foreign-key :subsistence-harvest-logistics/entityId))
+
+  (action :subsistence-harvest-logistics/log-harvest-event
+    (:target :subsistence-harvest-logistics/HarvestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new harvest record for a subsistence harvest event, subject to governor approval gating."))
+
+  (action :subsistence-harvest-logistics/schedule-equipment-maintenance
+    (:target :subsistence-harvest-logistics/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new maintenance schedule entry for an equipment asset managed by the logistics-coordination robot."))
+
+  (action :subsistence-harvest-logistics/submit-procurement-document
+    (:target :subsistence-harvest-logistics/ProcurementPaperwork)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new procurement paperwork record for non-weapon equipment acquisition review."))
+
+  (action :subsistence-harvest-logistics/register-household-unit
+    (:target :subsistence-harvest-logistics/HouseholdUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new subsistence household unit into the logistics-coordination system."))
+
+  (action :subsistence-harvest-logistics/record-governor-decision
+    (:target :subsistence-harvest-logistics/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a governor-gated decision to the audit ledger for traceability and compliance."))
+
+)

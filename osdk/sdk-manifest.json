@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-634-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6340",
+  "ontologySha256": "2e3ebea17bab337a41e93b4c8966c7938f8602802c3d4cb5191bcfa85b8775bd",
+  "ontologyMetadataSha256": "f349b123a2a53552e9fb7d65541fc8d770dc2ebdc4d9653e9f023f0eb2f0a31f",
+  "sdkTreeSha256": "2749d59ad03a5a585c9c75641d2d3da94dd8c57fa9f37595f61452241b7acbc2",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "488c26a9f28dc1c1b9c20d55f3a7520ca0e1a1846227cd497b5881386f390f9d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "117dcfcbe8729d29d1aae0dad979f6685f14f79c12a3453d4b3fc3916b8e183b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f77c29416c40a74138ece3b26006a87068bdb894b5eabffac21fc66aaeef5d09"
+    },
+    {
+      "path": "sdk/ontology/actions/logHarvestEvent.ts",
+      "sha256": "8f354256343f362f0d23acea31902766b3a99a610dec40921e10000e613288d4"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "ffb632fd662537611b6ad54fb0307a01769c9af45ae5be86065c6232c4560b51"
+    },
+    {
+      "path": "sdk/ontology/actions/registerHouseholdUnit.ts",
+      "sha256": "ebd96aea0b6fb099708336c42218d3b3dc663b6edb3a19c6cd4c965bcc4d0c7d"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "550f1b4312e98f0b935e24b33092e600636565d169df5f6140b857bce432e39f"
+    },
+    {
+      "path": "sdk/ontology/actions/submitProcurementDocument.ts",
+      "sha256": "d74fc978de9e5089715bc5fa2730306748960de0e97806e7e4d6b9eb887db458"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e502d235b436b35f058d83ba57a4aee962bfaa3dd207f196960f029dab74711a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "67ec820dc6f1ac379a7897d539cd818dd35f76f2ccb753061735f139da4a4268"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentAsset.ts",
+      "sha256": "8896973d2a0551cb847b4a24bd21b72e7594582b0c2501e69d1c789f1c909b71"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "8bc55e8a357116d45a065781947278f14a2c64daaca087de00d863628e2e2208"
+    },
+    {
+      "path": "sdk/ontology/objects/HarvestRecord.ts",
+      "sha256": "476389ef27e962a5d7bed2afd4aca7843b5abd0a2870343694486e61346df4b0"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseholdUnit.ts",
+      "sha256": "dd4cd209e78e28ca48010314394bfb06b292ea95b562f6418a173b327ea7f02e"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceSchedule.ts",
+      "sha256": "ddaf09d2b8e16c70b13974f2f39fd795080548955a463a084fa39a0bccdcfb30"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcurementPaperwork.ts",
+      "sha256": "dc421cc7239cb8c9a7f9130203e240b15778c9f98021b1d193bafd803d56e813"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
