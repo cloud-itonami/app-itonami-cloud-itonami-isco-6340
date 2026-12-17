@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HouseholdUnit } from './HouseholdUnit.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco6340ConceptNode } from './Isco6340ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HarvestRecord {
+export namespace Isco6340CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'harvestDate'
-    | 'householdMemberId'
-    | 'quantityGrams'
-    | 'resourceType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governorDecision: $SingleLinkAccessor<GovernorDecision>;
-    readonly householdUnit: $SingleLinkAccessor<HouseholdUnit>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6340ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace HarvestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace HarvestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HarvestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly harvestDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdMemberId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly householdMemberId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityGrams'
+     *   display name: 'TargetConceptCode'
      */
-    readonly quantityGrams: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResourceType'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly resourceType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace HarvestRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HarvestRecord, HarvestRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6340CrosswalkEdge, Isco6340CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
-  > = $Osdk.Instance<HarvestRecord, OPTIONS, K>;
+    K extends keyof Isco6340CrosswalkEdge.Props = keyof Isco6340CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6340CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HarvestRecord.Props = keyof HarvestRecord.Props,
+    K extends keyof Isco6340CrosswalkEdge.Props = keyof Isco6340CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HarvestRecord extends $ObjectTypeDefinition {
+export interface Isco6340CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HarvestRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6340CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HarvestRecord.ObjectSet;
-    props: HarvestRecord.Props;
-    linksType: HarvestRecord.Links;
-    strictProps: HarvestRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HarvestRecord';
-    description: 'A logged record of a subsistence harvest event (fish, game, or wild plant/animal resource) taken by a household member for household consumption.';
-    displayName: 'Harvest Record';
+    objectSet: Isco6340CrosswalkEdge.ObjectSet;
+    props: Isco6340CrosswalkEdge.Props;
+    linksType: Isco6340CrosswalkEdge.Links;
+    strictProps: Isco6340CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6340CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6340 concepts to external registries.';
+    displayName: 'ISCO-6340 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDecision: $ObjectMetadata.Link<GovernorDecision, false>;
-      householdUnit: $ObjectMetadata.Link<HouseholdUnit, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6340ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'MappingRelation'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HarvestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      harvestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdMemberId'
+       *   display name: 'RepositoryAnchorId'
        */
-      householdMemberId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityGrams'
+       *   display name: 'TargetConceptCode'
        */
-      quantityGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResourceType'
+       *   display name: 'TargetSchemeCode'
        */
-      resourceType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface HarvestRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HarvestRecord';
+    rid: 'ri.Isco6340CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HarvestRecord = {
+export const Isco6340CrosswalkEdge = {
   type: 'object',
-  apiName: 'HarvestRecord',
+  apiName: 'Isco6340CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HarvestRecord',
+    rid: 'ri.Isco6340CrosswalkEdge',
   },
-} satisfies HarvestRecord & { internalDoNotUseMetadata: { rid: string } } as HarvestRecord;
+} satisfies Isco6340CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6340CrosswalkEdge;
